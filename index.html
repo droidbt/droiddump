@@ -1,0 +1,136 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+  <title>Droids boot dump software</title>
+  <style>
+    /* Full-screen black background */
+    body {
+      margin: 0;
+      overflow: hidden;
+      font-family: monospace;
+      background-color: black;
+      color: #39ff14;
+      text-align: center;
+    }
+
+
+    /* Neon green glowing title */
+    h1 {
+      position: absolute;
+      top: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      color: #39ff14;
+      font-size: 48px;
+      text-shadow:
+        0 0 5px #39ff14,
+        0 0 10px #39ff14,
+        0 0 20px #39ff14,
+        0 0 40px #00ff00;
+      z-index: 1;
+    }
+
+
+    /* Updated button styling */
+    button {
+      position: absolute;
+      top: 150px; /* moved down from 100px to 150px */
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 20px;
+      padding: 12px 24px;
+      cursor: pointer;
+      z-index: 1;
+      background-color: black;
+      color: #39ff14;
+      border: 2px solid #39ff14;
+      box-shadow: 0 0 10px #39ff14;
+    }
+
+
+    canvas {
+      display: block;
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 0;
+    }
+  </style>
+</head>
+<body>
+
+
+  <h1>Droids boot dump software</h1>
+  <button id="openBtn">->Boot-Dump<-</button>
+
+
+  <canvas id="matrix"></canvas>
+
+
+  <script>
+    // Open Krunker.io 56 times on button click
+    document.getElementById("openBtn").addEventListener("click", () => {
+      const times = 6556566;
+      for (let i = 0; i < times; i++) {
+        window.open("https://krunker.io", "_blank");
+      }
+    });
+
+
+    // MATRIX EFFECT
+    const canvas = document.getElementById("matrix");
+    const ctx = canvas.getContext("2d");
+
+
+    // Resize canvas to full window
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+
+    const binary = "01";
+    const fontSize = 16;
+    const columns = Math.floor(canvas.width / fontSize);
+
+
+    const drops = [];
+    for (let x = 0; x < columns; x++) {
+      drops[x] = Math.floor(Math.random() * canvas.height / fontSize);
+    }
+
+
+    function draw() {
+      ctx.fillStyle = "rgba(0, 0, 0, 0.05)"; // fading effect
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+
+      ctx.fillStyle = "#39ff14"; // neon green
+      ctx.font = fontSize + "px monospace";
+
+
+      for (let i = 0; i < drops.length; i++) {
+        const text = binary[Math.floor(Math.random() * binary.length)];
+        ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+
+
+        // Reset drop to top randomly
+        if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) {
+          drops[i] = 0;
+        }
+        drops[i]++;
+      }
+    }
+
+
+    setInterval(draw, 50);
+
+
+    // Handle window resize
+    window.addEventListener("resize", () => {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    });
+  </script>
+
+
+</body>
+</html>
